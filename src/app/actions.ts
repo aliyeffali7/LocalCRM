@@ -87,6 +87,7 @@ export async function createLead(projectId: string, formData: FormData) {
   const company = formData.get("company") as string;
   const companyNotes = formData.get("companyNotes") as string;
   const coldMessageDraft = formData.get("coldMessageDraft") as string;
+  const location = formData.get("location") as string;
   const salesStatus = (formData.get("salesStatus") as string) || "NEW";
   const salesPurpose =
     (formData.get("salesPurpose") as string) || "SELL_SUBSCRIBE";
@@ -105,6 +106,7 @@ export async function createLead(projectId: string, formData: FormData) {
       company: company?.trim() || null,
       companyNotes: companyNotes?.trim() || null,
       coldMessageDraft: coldMessageDraft?.trim() || null,
+      location: location?.trim() || null,
       salesStatus,
       salesPurpose,
       meetingDate: meetingDateStr ? new Date(meetingDateStr) : null,
@@ -127,6 +129,7 @@ export async function updateLead(
   const company = formData.get("company") as string;
   const companyNotes = formData.get("companyNotes") as string;
   const coldMessageDraft = formData.get("coldMessageDraft") as string;
+  const location = formData.get("location") as string;
   const salesStatus = (formData.get("salesStatus") as string) || "NEW";
   const salesPurpose =
     (formData.get("salesPurpose") as string) || "SELL_SUBSCRIBE";
@@ -145,6 +148,7 @@ export async function updateLead(
       company: company?.trim() || null,
       companyNotes: companyNotes?.trim() || null,
       coldMessageDraft: coldMessageDraft?.trim() || null,
+      location: location?.trim() || null,
       salesStatus,
       salesPurpose,
       meetingDate: meetingDateStr ? new Date(meetingDateStr) : null,

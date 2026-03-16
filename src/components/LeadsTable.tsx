@@ -26,6 +26,7 @@ interface Lead {
   phone: string | null;
   company: string | null;
   companyNotes: string | null;
+  location: string | null;
   coldMessageDraft: string | null;
   salesStatus: string;
   salesPurpose: string;
@@ -114,6 +115,7 @@ export function LeadsTable({ leads, projectId }: LeadsTableProps) {
                   <th className="text-left px-4 py-3 whitespace-nowrap min-w-[180px]">E-poçt</th>
                   <th className="text-left px-4 py-3 whitespace-nowrap min-w-[150px]">Telefon</th>
                   <th className="text-left px-4 py-3 whitespace-nowrap min-w-[150px]">Şirkət</th>
+                  <th className="text-left px-4 py-3 whitespace-nowrap min-w-[140px]">Məkan</th>
                   <th className="text-left px-4 py-3 whitespace-nowrap min-w-[200px]">Şirkət qeydləri</th>
                   <th className="text-left px-4 py-3 whitespace-nowrap min-w-[220px]">Soyuq mesaj</th>
                   <th className="text-left px-4 py-3 whitespace-nowrap min-w-[160px]">Status</th>
@@ -155,6 +157,11 @@ export function LeadsTable({ leads, projectId }: LeadsTableProps) {
                       {lead.company ? (
                         <span className="font-medium text-gray-700 whitespace-nowrap">{lead.company}</span>
                       ) : DASH}
+                    </td>
+
+                    {/* Məkan */}
+                    <td className="px-4 py-3 whitespace-nowrap text-gray-600 text-xs">
+                      {lead.location || DASH}
                     </td>
 
                     {/* Şirkət qeydləri */}

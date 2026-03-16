@@ -30,6 +30,7 @@ model Lead {
   coldMessageDraft String?
   salesStatus      String    @default("NEW")
   salesPurpose     String    @default("SELL_SUBSCRIBE")
+  location         String?
   meetingDate      DateTime?
   wonReason        String?
   lostReason       String?

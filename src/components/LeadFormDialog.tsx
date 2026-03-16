@@ -53,6 +53,7 @@ interface Lead {
   company: string | null;
   companyNotes: string | null;
   coldMessageDraft: string | null;
+  location: string | null;
   salesStatus: string;
   salesPurpose: string;
   meetingDate: Date | null;
@@ -176,6 +177,17 @@ export function LeadFormDialog({ projectId, lead, mode }: LeadFormDialogProps) {
               name="company"
               defaultValue={lead?.company || ""}
               placeholder="Şirkətin adı"
+            />
+          </div>
+
+          {/* Row 3b: Location */}
+          <div className="space-y-2">
+            <Label htmlFor="location">Yer / Məkan</Label>
+            <Input
+              id="location"
+              name="location"
+              defaultValue={lead?.location || ""}
+              placeholder="Şəhər, ölkə və ya ünvan"
             />
           </div>
 
